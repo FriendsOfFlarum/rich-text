@@ -1,4 +1,5 @@
 import Dropdown, { IDropdownAttrs } from 'flarum/common/components/Dropdown';
+import type { TooltipAttrs } from 'flarum/common/components/Tooltip';
 import ItemList from 'flarum/common/utils/ItemList';
 import type Mithril from 'mithril';
 import type { Editor } from '@tiptap/core';
@@ -15,7 +16,7 @@ export default class FormDropdown<CustomAttrs extends IFormDropdownAttrs = IForm
     static initAttrs(attrs: IFormDropdownAttrs): void;
     oninit(vnode: Mithril.Vnode<CustomAttrs, this>): void;
     oncreate(vnode: Mithril.VnodeDOM<CustomAttrs, this>): void;
-    getButton(children: Mithril.ChildArray): JSX.Element;
+    protected getButtonTooltip(button: Mithril.Vnode<any, any>): TooltipAttrs | undefined;
     getButtonContent(_children: Mithril.ChildArray): JSX.Element;
     getMenu(_items: Mithril.Vnode[]): JSX.Element;
     fields(): ItemList<Mithril.Children>;
