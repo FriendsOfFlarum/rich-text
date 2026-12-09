@@ -2,7 +2,7 @@ import app from 'flarum/common/app';
 import Button from 'flarum/common/components/Button';
 import Dropdown, { IDropdownAttrs } from 'flarum/common/components/Dropdown';
 import Icon from 'flarum/common/components/Icon';
-import Tooltip from 'flarum/common/components/Tooltip';
+import type { TooltipAttrs } from 'flarum/common/components/Tooltip';
 import ItemList from 'flarum/common/utils/ItemList';
 import SafariModalHack from './SafariModalHack';
 import type Mithril from 'mithril';
@@ -22,6 +22,8 @@ export default class FormDropdown<CustomAttrs extends IFormDropdownAttrs = IForm
 
   static initAttrs(attrs: IFormDropdownAttrs) {
     attrs.buttonClassName = 'Button Button--icon Button--link Button--menuDropdown';
+    attrs.accessibleToggleLabel ||= attrs.tooltip;
+    super.initAttrs(attrs);
   }
 
   oninit(vnode: Mithril.Vnode<CustomAttrs, this>) {
@@ -61,28 +63,18 @@ export default class FormDropdown<CustomAttrs extends IFormDropdownAttrs = IForm
     });
   }
 
-  getButton(children: Mithril.ChildArray) {
-    return (
-      <button
-        type="button"
-        className={'Dropdown-toggle ' + this.attrs.buttonClassName}
-        aria-haspopup="menu"
-        data-toggle="dropdown"
-        onclick={this.attrs.onclick}
-        {...this.attrs.buttonAttrs}
-      >
-        {this.getButtonContent(children)}
-      </button>
-    );
+  protected getButtonTooltip(button: Mithril.Vnode<any, any>): TooltipAttrs | undefined {
+    const tooltip = super.getButtonTooltip(button);
+
+    // Core puts dropdown hints below the toggle; the toolbar's other buttons show theirs above.
+    return tooltip && { ...tooltip, position: 'top' };
   }
 
   getButtonContent(_children: Mithril.ChildArray) {
     return (
-      <Tooltip text={this.attrs.tooltip}>
-        <span>
-          <Icon name={this.attrs.icon} className="Button-icon" />
-        </span>
-      </Tooltip>
+      <span>
+        <Icon name={this.attrs.icon} className="Button-icon" />
+      </span>
     );
   }
 
