@@ -112,7 +112,15 @@ export default class TiptapEditorDriver implements EditorDriverInterface {
     (target as any).oninput = callInputListeners;
     (target as any).onclick = callInputListeners;
     (target as any).onkeyup = callInputListeners;
+
+    // On iOS, ProseMirror repeats Enter after 200 ms, also when the autocomplete has already handled it.
+    const dropHandledEnter = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' && e.defaultPrevented) (this.editor.view as any).input.lastIOSEnter = 0;
+    };
+    target.onkeydown = dropHandledEnter;
+
     this.cleanupInputListeners = () => {
+      if (target.onkeydown === dropHandledEnter) target.onkeydown = null;
       if (target.oninput === callInputListeners) target.oninput = null;
       if (target.onclick === callInputListeners) target.onclick = null;
       if (target.onkeyup === callInputListeners) target.onkeyup = null;
@@ -271,6 +279,8 @@ export default class TiptapEditorDriver implements EditorDriverInterface {
 
   focus() {
     this.editor.commands.focus();
+    // The command restores the selection one frame later. By then WebKit has moved the caret to the start of the paragraph.
+    this.editor.view.focus();
   }
 
   destroy() {
