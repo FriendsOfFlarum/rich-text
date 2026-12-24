@@ -271,6 +271,8 @@ export default class TiptapEditorDriver implements EditorDriverInterface {
 
   focus() {
     this.editor.commands.focus();
+    // The command restores the selection one frame later. By then WebKit has moved the caret to the start of the paragraph.
+    this.editor.view.focus();
   }
 
   destroy() {
