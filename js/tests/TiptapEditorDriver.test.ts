@@ -146,6 +146,18 @@ describe('TiptapEditorDriver insertion', () => {
     expect(driver.editor.state.doc.textContent).toBe('beforefirstsecondafter');
   });
 
+  it('puts the browser caret behind the insertion at once when the editor has lost focus', () => {
+    vi.mocked(driver.focus).mockRestore();
+    setContent('first\n\nHi @mod');
+    driver.editor.view.dom.blur();
+
+    driver.replaceBeforeCursor(driver.getSelectionRange()[0] - 4, '@modern ', true);
+
+    const { anchorNode, anchorOffset } = window.getSelection()!;
+    expect(driver.editor.view.hasFocus()).toBe(true);
+    expect([anchorNode?.textContent, anchorOffset]).toEqual(['Hi @modern ', 11]);
+  });
+
   it('replaces text before the cursor without deleting its prefix', () => {
     setContent('before@name');
 
