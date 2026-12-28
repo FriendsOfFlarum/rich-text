@@ -14,21 +14,21 @@
     "markdown-it-latex2img": "0.0.6"
   },
   "devDependencies": {
-    "prettier": "^3.0.3",
-    "flarum-webpack-config": "^3.1.0",
+    "prettier": "^3.10.3",
+    "flarum-webpack-config": "^3.1.3",
     "flarum-tsconfig": "^2.0.0",
-    "webpack": "^5.65.0",
+    "webpack": "^5.114.4",
     "webpack-cli": "^7.2.3",
     "@flarum/prettier-config": "^1.0.0",
     "cross-env": "^7.0.0",
     "jsdom": "^26.1.0",
-    "jquery": "^3.7.1",
+    "jquery": "^3.8.0",
     "clsx": "^2.1.1",
     "textarea-caret": "^3.1.0",
     "mithril": "^2.3.8",
     "typescript": "^5.9.3",
     "typescript-coverage-report": "^0.6.1",
-    "vite": "^7.0.0",
+    "vite": "^7.3.8",
     "vitest": "~4.0.18"
   },
   "scripts": {
