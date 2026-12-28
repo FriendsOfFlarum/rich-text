@@ -4,7 +4,7 @@ import { closeHistory } from '@tiptap/pm/history';
 import AutocompleteReader from 'flarum/common/utils/AutocompleteReader';
 import TiptapEditorDriver from '../src/common/tiptap/TiptapEditorDriver';
 
-describe('TiptapEditorDriver insertion', () => {
+describe('TiptapEditorDriver', () => {
   let driver: TiptapEditorDriver;
   let target: HTMLDivElement;
   let oninput: ReturnType<typeof vi.fn>;
@@ -44,6 +44,37 @@ describe('TiptapEditorDriver insertion', () => {
   function markdown() {
     return driver.serializeContent(driver.editor.state.doc);
   }
+
+  it.each(['', '*existing draft*'])('toggles editability without publishing content updates for %j', (value) => {
+    setContent(value);
+
+    driver.disabled(true);
+    expect(driver.editor.isEditable).toBe(false);
+    driver.disabled(false);
+    expect(driver.editor.isEditable).toBe(true);
+
+    expect(oninput).not.toHaveBeenCalled();
+  });
+
+  it('publishes an empty value after deleting the only character', () => {
+    driver.insertAtCursor('x', true);
+    driver.editor.commands.deleteRange({ from: 1, to: 2 });
+
+    expect(oninput).toHaveBeenLastCalledWith('');
+  });
+
+  it('preserves intentional blank paragraphs alongside content', () => {
+    driver.insertAtCursor('x', true);
+    driver.editor.commands.splitBlock();
+
+    expect(oninput).toHaveBeenLastCalledWith('x\n\n\n');
+  });
+
+  it('preserves the Markdown for an empty blockquote', () => {
+    driver.editor.commands.toggleBlockquote();
+
+    expect(oninput).toHaveBeenLastCalledWith('> \n\n\n');
+  });
 
   it('preserves the character immediately before an unescaped insertion', () => {
     setContent('first]');
