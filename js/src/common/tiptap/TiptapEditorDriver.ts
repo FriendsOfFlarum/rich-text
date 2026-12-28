@@ -279,6 +279,6 @@ export default class TiptapEditorDriver implements EditorDriverInterface {
   }
 
   disabled(disabled: boolean) {
-    this.editor.setEditable(!disabled);
+    this.editor.setEditable(!disabled, false);
   }
 }

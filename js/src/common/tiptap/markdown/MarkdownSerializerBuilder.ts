@@ -121,10 +121,11 @@ export default class MarkdownSerializerBuilder {
         state.closeBlock(node);
       },
 
-      // We still want to put a new line for empty paragraphs
-      paragraph(state: MarkdownSerializerState, node: any) {
+      paragraph(state: MarkdownSerializerState, node: ProseMirrorNode, parent: ProseMirrorNode) {
         if (node.content.size === 0) {
-          state.write('\n');
+          if (parent.type !== parent.type.schema.topNodeType || parent.childCount > 1) {
+            state.write('\n');
+          }
         } else {
           remappedNodes.paragraph(state, node);
         }
